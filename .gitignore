@@ -1,0 +1,5 @@
+.vercel
+node_modules
+*.pptx
+manual-carrilho-cef/
+carrilho-cef-presentation/

@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/", "destination": "/carrilho-design-system.html" }
+  ]
+}

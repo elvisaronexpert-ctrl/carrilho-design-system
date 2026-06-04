@@ -1,0 +1,1625 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carrilho — Design System</title>
+<style>
+/* ============================================================
+   FONT FACE DECLARATIONS
+   ============================================================ */
+@font-face { font-family: 'Quatro'; src: url('../fonts/fonnts.com-Quatro_ExtraLight.otf'); font-weight: 200; font-style: normal; }
+@font-face { font-family: 'Quatro'; src: url('../fonts/fonnts.com-Quatro_ExtraLight_Italic.otf'); font-weight: 200; font-style: italic; }
+@font-face { font-family: 'Quatro'; src: url('../fonts/fonnts.com-Quatro_Light.otf'); font-weight: 300; font-style: normal; }
+@font-face { font-family: 'Quatro'; src: url('../fonts/fonnts.com-Quatro_Light_Italic.otf'); font-weight: 300; font-style: italic; }
+@font-face { font-family: 'Quatro'; src: url('../fonts/fonnts.com-Quatro_Book.otf'); font-weight: 350; font-style: normal; }
+@font-face { font-family: 'Quatro'; src: url('../fonts/fonnts.com-Quatro_Book_Italic.otf'); font-weight: 350; font-style: italic; }
+@font-face { font-family: 'Quatro'; src: url('../fonts/fonnts.com-Quatro_Regular.otf'); font-weight: 400; font-style: normal; }
+@font-face { font-family: 'Quatro'; src: url('../fonts/fonnts.com-Quatro_Regular_Italic.otf'); font-weight: 400; font-style: italic; }
+@font-face { font-family: 'Quatro'; src: url('../fonts/fonnts.com-Quatro_Medium.otf'); font-weight: 500; font-style: normal; }
+@font-face { font-family: 'Quatro'; src: url('../fonts/fonnts.com-Quatro_Medium_Italic.otf'); font-weight: 500; font-style: italic; }
+@font-face { font-family: 'Quatro'; src: url('../fonts/fonnts.com-Quatro_SemiBold.otf'); font-weight: 600; font-style: normal; }
+@font-face { font-family: 'Quatro'; src: url('../fonts/fonnts.com-Quatro_SemiBold_Italic.otf'); font-weight: 600; font-style: italic; }
+@font-face { font-family: 'Quatro'; src: url('../fonts/fonnts.com-Quatro_Bold.otf'); font-weight: 700; font-style: normal; }
+@font-face { font-family: 'Quatro'; src: url('../fonts/fonnts.com-Quatro_Bold_Italic.otf'); font-weight: 700; font-style: italic; }
+
+/* ============================================================
+   DESIGN TOKENS — CSS CUSTOM PROPERTIES
+   ============================================================ */
+:root {
+  /* --- COLOR TOKENS --- */
+
+  /* Brand Core */
+  --color-brand-navy:        #04003d;
+  --color-brand-navy-medium: #1c1c70;
+  --color-brand-red:         #dc0019;
+  --color-brand-red-muted:   #d35467;
+  --color-brand-white:       #ffffff;
+  --color-brand-gray:        #e5e5e5;
+
+  /* Navy Scale */
+  --color-navy-950:          #04003d;  /* brand-navy */
+  --color-navy-900:          #090950;
+  --color-navy-800:          #101065;
+  --color-navy-700:          #1c1c70;  /* brand-navy-medium */
+  --color-navy-600:          #2e2e84;
+  --color-navy-500:          #44449a;
+  --color-navy-400:          #6262ae;
+  --color-navy-300:          #8888c0;
+  --color-navy-200:          #adadd8;
+  --color-navy-100:          #d8d8ec;
+  --color-navy-50:           #eeeef7;
+
+  /* Red Scale */
+  --color-red-900:           #7a000e;
+  --color-red-800:           #a00012;
+  --color-red-700:           #c00016;
+  --color-red-600:           #dc0019;  /* brand-red */
+  --color-red-500:           #e82030;
+  --color-red-400:           #ef485d;
+  --color-red-300:           #d35467;  /* brand-red-muted */
+  --color-red-200:           #ebb5bd;
+  --color-red-100:           #f5d8db;
+  --color-red-50:            #faeef0;
+
+  /* Neutral Scale */
+  --color-neutral-950:       #0a0a0a;
+  --color-neutral-900:       #1a1a1a;
+  --color-neutral-800:       #2d2d2d;
+  --color-neutral-700:       #444444;
+  --color-neutral-600:       #666666;
+  --color-neutral-500:       #888888;
+  --color-neutral-400:       #aaaaaa;
+  --color-neutral-300:       #cccccc;
+  --color-neutral-200:       #e5e5e5;
+  --color-neutral-100:       #f0f0f0;
+  --color-neutral-50:        #f7f7f7;
+  --color-neutral-0:         #ffffff;
+
+  /* Semantic Colors */
+  --color-success:           #1a7a3a;
+  --color-success-light:     #e8f5ed;
+  --color-warning:           #b87400;
+  --color-warning-light:     #fff8e1;
+  --color-error:             #dc0019;
+  --color-error-light:       #fff0f2;
+  --color-info:              #1c1c70;
+  --color-info-light:        #eeeef7;
+
+  /* Surface / Background */
+  --color-surface-primary:   #ffffff;
+  --color-surface-secondary: #f7f7f7;
+  --color-surface-tertiary:  #f0f0f0;
+  --color-surface-dark:      #04003d;
+  --color-surface-dark-alt:  #090950;
+
+  /* Text */
+  --color-text-primary:      #04003d;
+  --color-text-secondary:    #444444;
+  --color-text-tertiary:     #888888;
+  --color-text-disabled:     #cccccc;
+  --color-text-inverse:      #ffffff;
+  --color-text-accent:       #dc0019;
+
+  /* Border */
+  --color-border-default:    #e0e0e0;
+  --color-border-strong:     #aaaaaa;
+  --color-border-brand:      #04003d;
+  --color-border-accent:     #dc0019;
+
+  /* --- TYPOGRAPHY TOKENS --- */
+  --font-family-primary:     'Quatro', 'Georgia', serif;
+  --font-family-fallback:    system-ui, -apple-system, sans-serif;
+
+  --font-weight-bold:        700;
+  --font-weight-semibold:    600;
+  --font-weight-medium:      500;
+  --font-weight-regular:     400;
+  --font-weight-book:        350;
+  --font-weight-light:       300;
+  --font-weight-extralight:  200;
+
+  /* Type Scale — Major Third (1.250) */
+  --font-size-2xs:           0.64rem;   /* 10.24px */
+  --font-size-xs:            0.75rem;   /* 12px    */
+  --font-size-sm:            0.875rem;  /* 14px    */
+  --font-size-base:          1rem;      /* 16px    */
+  --font-size-md:            1.125rem;  /* 18px    */
+  --font-size-lg:            1.25rem;   /* 20px    */
+  --font-size-xl:            1.5rem;    /* 24px    */
+  --font-size-2xl:           1.875rem;  /* 30px    */
+  --font-size-3xl:           2.25rem;   /* 36px    */
+  --font-size-4xl:           3rem;      /* 48px    */
+  --font-size-5xl:           3.75rem;   /* 60px    */
+  --font-size-6xl:           4.5rem;    /* 72px    */
+  --font-size-7xl:           6rem;      /* 96px    */
+
+  --line-height-tight:       1.1;
+  --line-height-snug:        1.25;
+  --line-height-normal:      1.5;
+  --line-height-relaxed:     1.75;
+  --line-height-loose:       2;
+
+  --letter-spacing-tighter:  -0.05em;
+  --letter-spacing-tight:    -0.025em;
+  --letter-spacing-normal:   0em;
+  --letter-spacing-wide:     0.025em;
+  --letter-spacing-wider:    0.05em;
+  --letter-spacing-widest:   0.15em;
+
+  /* --- SPACING TOKENS (base-8 grid) --- */
+  --space-0:    0px;
+  --space-1:    4px;
+  --space-2:    8px;
+  --space-3:    12px;
+  --space-4:    16px;
+  --space-5:    20px;
+  --space-6:    24px;
+  --space-7:    28px;
+  --space-8:    32px;
+  --space-10:   40px;
+  --space-12:   48px;
+  --space-14:   56px;
+  --space-16:   64px;
+  --space-20:   80px;
+  --space-24:   96px;
+  --space-28:   112px;
+  --space-32:   128px;
+  --space-40:   160px;
+  --space-48:   192px;
+  --space-56:   224px;
+  --space-64:   256px;
+
+  /* --- BORDER RADIUS --- */
+  --radius-none:   0px;
+  --radius-sm:     2px;
+  --radius-base:   4px;
+  --radius-md:     6px;
+  --radius-lg:     8px;
+  --radius-xl:     12px;
+  --radius-2xl:    16px;
+  --radius-3xl:    24px;
+  --radius-full:   9999px;
+
+  /* --- SHADOW --- */
+  --shadow-xs:   0 1px 2px rgba(4,0,61,0.06);
+  --shadow-sm:   0 2px 4px rgba(4,0,61,0.08);
+  --shadow-md:   0 4px 12px rgba(4,0,61,0.10);
+  --shadow-lg:   0 8px 24px rgba(4,0,61,0.12);
+  --shadow-xl:   0 16px 40px rgba(4,0,61,0.16);
+  --shadow-2xl:  0 24px 64px rgba(4,0,61,0.22);
+
+  /* --- TRANSITIONS --- */
+  --duration-fast:    150ms;
+  --duration-base:    250ms;
+  --duration-slow:    400ms;
+  --ease-default:     cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-in:          cubic-bezier(0.4, 0, 1, 1);
+  --ease-out:         cubic-bezier(0, 0, 0.2, 1);
+
+  /* --- LAYOUT --- */
+  --container-sm:    640px;
+  --container-md:    768px;
+  --container-lg:    1024px;
+  --container-xl:    1280px;
+  --container-2xl:   1536px;
+
+  --grid-cols:       12;
+  --grid-gap:        var(--space-6);
+}
+
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { font-size: 16px; scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-family-primary);
+  font-weight: var(--font-weight-regular);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-normal);
+  color: var(--color-text-primary);
+  background: var(--color-surface-secondary);
+}
+
+/* ============================================================
+   DS PAGE LAYOUT
+   ============================================================ */
+.ds-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-12) var(--space-8);
+}
+
+.ds-header {
+  background: var(--color-brand-navy);
+  color: var(--color-brand-white);
+  padding: var(--space-16) var(--space-8);
+}
+
+.ds-header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.ds-logo-mark {
+  width: 60px;
+  height: 60px;
+  flex-shrink: 0;
+}
+
+.ds-logo-full {
+  height: 56px;
+  width: auto;
+  display: block;
+}
+
+.ds-header p {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-light);
+  color: rgba(255,255,255,0.65);
+  margin-top: var(--space-2);
+  letter-spacing: var(--letter-spacing-wide);
+}
+
+.ds-version {
+  display: inline-block;
+  background: var(--color-brand-red);
+  color: white;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--letter-spacing-widest);
+  text-transform: uppercase;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-full);
+  margin-top: var(--space-3);
+}
+
+/* NAV */
+.ds-nav {
+  background: var(--color-brand-navy);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  padding: 0 var(--space-8);
+}
+
+.ds-nav-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  gap: var(--space-1);
+  overflow-x: auto;
+}
+
+.ds-nav a {
+  display: block;
+  padding: var(--space-4) var(--space-4);
+  color: rgba(255,255,255,0.6);
+  text-decoration: none;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--letter-spacing-wide);
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  transition: all var(--duration-fast) var(--ease-out);
+}
+
+.ds-nav a:hover {
+  color: white;
+  border-bottom-color: var(--color-brand-red);
+}
+
+/* SECTION */
+.ds-section {
+  background: var(--color-surface-primary);
+  border-radius: var(--radius-2xl);
+  padding: var(--space-10) var(--space-10);
+  margin-bottom: var(--space-8);
+  box-shadow: var(--shadow-sm);
+}
+
+.ds-section-title {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-brand-navy);
+  letter-spacing: var(--letter-spacing-tight);
+  margin-bottom: var(--space-2);
+  padding-bottom: var(--space-4);
+  border-bottom: 3px solid var(--color-brand-red);
+  display: inline-block;
+}
+
+.ds-section-subtitle {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-tertiary);
+  letter-spacing: var(--letter-spacing-wider);
+  text-transform: uppercase;
+  font-weight: var(--font-weight-semibold);
+  margin-bottom: var(--space-8);
+  margin-top: var(--space-3);
+}
+
+/* ============================================================
+   COLOR SWATCHES
+   ============================================================ */
+.color-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: var(--space-4);
+  margin-bottom: var(--space-8);
+}
+
+.color-swatch {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-xs);
+  border: 1px solid var(--color-border-default);
+}
+
+.color-swatch-preview {
+  height: 80px;
+  display: flex;
+  align-items: flex-end;
+  padding: var(--space-2) var(--space-3);
+}
+
+.color-swatch-preview span {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  font-family: monospace;
+  mix-blend-mode: difference;
+  color: white;
+  opacity: 0.8;
+}
+
+.color-swatch-info {
+  padding: var(--space-3);
+  background: white;
+}
+
+.color-swatch-name {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  display: block;
+}
+
+.color-swatch-token {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-tertiary);
+  font-family: monospace;
+}
+
+.color-scale-row {
+  display: flex;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  margin-bottom: var(--space-4);
+  box-shadow: var(--shadow-xs);
+}
+
+.color-scale-item {
+  flex: 1;
+  height: 56px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: var(--space-1);
+}
+
+.color-scale-item span {
+  font-size: 9px;
+  font-family: monospace;
+  font-weight: 700;
+  color: rgba(255,255,255,0.8);
+  mix-blend-mode: difference;
+}
+
+/* ============================================================
+   TYPOGRAPHY SHOWCASE
+   ============================================================ */
+.type-specimen {
+  margin-bottom: var(--space-6);
+  padding-bottom: var(--space-6);
+  border-bottom: 1px solid var(--color-border-default);
+}
+
+.type-specimen:last-child { border-bottom: none; }
+
+.type-meta {
+  display: flex;
+  gap: var(--space-4);
+  margin-bottom: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.type-tag {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  font-family: monospace;
+  background: var(--color-surface-tertiary);
+  color: var(--color-text-secondary);
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-base);
+}
+
+.type-tag.accent {
+  background: rgba(220,0,25,0.08);
+  color: var(--color-brand-red);
+}
+
+.weight-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--space-4);
+}
+
+.weight-card {
+  background: var(--color-surface-secondary);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  border: 1px solid var(--color-border-default);
+}
+
+.weight-sample {
+  font-size: var(--font-size-xl);
+  color: var(--color-brand-navy);
+  margin-bottom: var(--space-2);
+  display: block;
+}
+
+.weight-label {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-tertiary);
+  font-family: monospace;
+}
+
+/* ============================================================
+   SPACING SHOWCASE
+   ============================================================ */
+.space-list { display: flex; flex-direction: column; gap: var(--space-3); }
+
+.space-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.space-bar-wrap {
+  flex: 1;
+  background: var(--color-surface-tertiary);
+  border-radius: var(--radius-base);
+  height: 32px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.space-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-brand-navy), var(--color-brand-red));
+  border-radius: var(--radius-base);
+  min-width: 4px;
+  transition: width var(--duration-slow) var(--ease-out);
+}
+
+.space-label {
+  font-family: monospace;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-brand-navy);
+  min-width: 80px;
+}
+
+.space-value {
+  font-family: monospace;
+  font-size: var(--font-size-xs);
+  color: var(--color-text-tertiary);
+  min-width: 50px;
+  text-align: right;
+}
+
+/* ============================================================
+   COMPONENT SHOWCASE — BUTTONS
+   ============================================================ */
+.component-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-bottom: var(--space-6);
+  align-items: center;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  font-family: var(--font-family-primary);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-wide);
+  text-decoration: none;
+  cursor: pointer;
+  border: 2px solid transparent;
+  border-radius: var(--radius-base);
+  transition: all var(--duration-base) var(--ease-out);
+  white-space: nowrap;
+  line-height: 1;
+}
+
+.btn-sm  { font-size: var(--font-size-xs);   padding: var(--space-2) var(--space-4); }
+.btn-md  { font-size: var(--font-size-sm);   padding: var(--space-3) var(--space-6); }
+.btn-lg  { font-size: var(--font-size-base); padding: var(--space-4) var(--space-8); }
+.btn-xl  { font-size: var(--font-size-md);   padding: var(--space-5) var(--space-10); }
+
+.btn-primary {
+  background: var(--color-brand-navy);
+  color: var(--color-brand-white);
+  border-color: var(--color-brand-navy);
+}
+.btn-primary:hover {
+  background: var(--color-navy-900);
+  border-color: var(--color-navy-900);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+
+.btn-accent {
+  background: var(--color-brand-red);
+  color: var(--color-brand-white);
+  border-color: var(--color-brand-red);
+}
+.btn-accent:hover {
+  background: var(--color-red-700);
+  border-color: var(--color-red-700);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--color-brand-navy);
+  border-color: var(--color-brand-navy);
+}
+.btn-outline:hover {
+  background: var(--color-brand-navy);
+  color: white;
+}
+
+.btn-outline-accent {
+  background: transparent;
+  color: var(--color-brand-red);
+  border-color: var(--color-brand-red);
+}
+.btn-outline-accent:hover {
+  background: var(--color-brand-red);
+  color: white;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--color-text-secondary);
+  border-color: transparent;
+}
+.btn-ghost:hover {
+  background: var(--color-surface-tertiary);
+  color: var(--color-brand-navy);
+}
+
+/* ============================================================
+   COMPONENT SHOWCASE — CARDS
+   ============================================================ */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--space-6);
+}
+
+.card {
+  background: var(--color-surface-primary);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--color-border-default);
+  transition: all var(--duration-base) var(--ease-out);
+}
+
+.card:hover {
+  box-shadow: var(--shadow-xl);
+  transform: translateY(-4px);
+}
+
+.card-image {
+  height: 160px;
+  background: linear-gradient(135deg, var(--color-brand-navy) 0%, var(--color-brand-navy-medium) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-image.accent-bg {
+  background: linear-gradient(135deg, var(--color-brand-red) 0%, #7a000e 100%);
+}
+
+.card-image.neutral-bg {
+  background: linear-gradient(135deg, #2d2d2d 0%, #666666 100%);
+}
+
+.card-body { padding: var(--space-6); }
+
+.card-label {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--letter-spacing-widest);
+  text-transform: uppercase;
+  color: var(--color-brand-red);
+  margin-bottom: var(--space-2);
+}
+
+.card-title {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-brand-navy);
+  line-height: var(--line-height-snug);
+  margin-bottom: var(--space-3);
+}
+
+.card-text {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-relaxed);
+  margin-bottom: var(--space-5);
+}
+
+.card-footer {
+  padding: var(--space-4) var(--space-6);
+  background: var(--color-surface-secondary);
+  border-top: 1px solid var(--color-border-default);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* ============================================================
+   COMPONENT SHOWCASE — BADGES
+   ============================================================ */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--letter-spacing-wider);
+  text-transform: uppercase;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-full);
+}
+
+.badge-primary  { background: rgba(4,0,61,0.1);   color: var(--color-brand-navy); }
+.badge-accent   { background: rgba(220,0,25,0.1);  color: var(--color-brand-red); }
+.badge-success  { background: var(--color-success-light); color: var(--color-success); }
+.badge-warning  { background: var(--color-warning-light); color: var(--color-warning); }
+.badge-neutral  { background: var(--color-neutral-100);   color: var(--color-neutral-700); }
+.badge-solid-navy { background: var(--color-brand-navy); color: white; }
+.badge-solid-red  { background: var(--color-brand-red);  color: white; }
+
+/* ============================================================
+   COMPONENT SHOWCASE — FORM
+   ============================================================ */
+.form-group { margin-bottom: var(--space-5); }
+
+.form-label {
+  display: block;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-2);
+  letter-spacing: var(--letter-spacing-wide);
+}
+
+.form-input {
+  display: block;
+  width: 100%;
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-regular);
+  color: var(--color-text-primary);
+  background: var(--color-surface-primary);
+  border: 2px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-4);
+  transition: border-color var(--duration-fast) var(--ease-out),
+              box-shadow var(--duration-fast) var(--ease-out);
+  outline: none;
+  max-width: 400px;
+}
+
+.form-input:focus {
+  border-color: var(--color-brand-navy);
+  box-shadow: 0 0 0 3px rgba(4,0,61,0.12);
+}
+
+.form-input.error { border-color: var(--color-brand-red); }
+.form-input.error:focus { box-shadow: 0 0 0 3px rgba(220,0,25,0.12); }
+
+.form-hint {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-tertiary);
+  margin-top: var(--space-1);
+}
+
+.form-error {
+  font-size: var(--font-size-xs);
+  color: var(--color-brand-red);
+  margin-top: var(--space-1);
+  font-weight: var(--font-weight-medium);
+}
+
+/* ============================================================
+   LOGO SHOWCASE
+   ============================================================ */
+.logo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--space-6);
+}
+
+.logo-card {
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  border: 1px solid var(--color-border-default);
+  box-shadow: var(--shadow-xs);
+}
+
+.logo-preview {
+  height: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-8);
+}
+
+.logo-preview svg { max-width: 200px; max-height: 80px; }
+
+.logo-info {
+  padding: var(--space-4) var(--space-5);
+  background: var(--color-surface-secondary);
+  border-top: 1px solid var(--color-border-default);
+}
+
+.logo-info p { font-size: var(--font-size-sm); font-weight: var(--font-weight-semibold); color: var(--color-text-primary); }
+.logo-info span { font-size: var(--font-size-xs); color: var(--color-text-tertiary); font-family: monospace; }
+
+/* ============================================================
+   RADIUS & SHADOW SHOWCASE
+   ============================================================ */
+.radius-grid, .shadow-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: var(--space-6);
+}
+
+.radius-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.radius-box {
+  width: 80px;
+  height: 80px;
+  background: linear-gradient(135deg, var(--color-brand-navy), var(--color-brand-red));
+}
+
+.shadow-item {
+  background: white;
+  padding: var(--space-8);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  border-radius: var(--radius-lg);
+}
+
+.shadow-label {
+  font-size: var(--font-size-xs);
+  font-family: monospace;
+  color: var(--color-text-tertiary);
+  text-align: center;
+}
+
+/* ============================================================
+   TOKEN TABLE
+   ============================================================ */
+.token-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-size-sm);
+}
+
+.token-table th {
+  text-align: left;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--letter-spacing-widest);
+  text-transform: uppercase;
+  color: var(--color-text-tertiary);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 2px solid var(--color-border-default);
+}
+
+.token-table td {
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--color-border-default);
+  vertical-align: middle;
+}
+
+.token-table tr:last-child td { border-bottom: none; }
+.token-table tr:hover td { background: var(--color-surface-secondary); }
+
+.token-name { font-family: monospace; color: var(--color-brand-navy); }
+.token-value { font-family: monospace; color: var(--color-text-secondary); }
+.token-preview-dot {
+  width: 20px; height: 20px;
+  border-radius: var(--radius-base);
+  border: 1px solid rgba(0,0,0,0.1);
+  display: inline-block;
+  vertical-align: middle;
+}
+
+/* ============================================================
+   DIVIDER
+   ============================================================ */
+.ds-divider {
+  height: 1px;
+  background: var(--color-border-default);
+  margin: var(--space-10) 0;
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.ds-footer {
+  text-align: center;
+  padding: var(--space-12) var(--space-8);
+  background: var(--color-brand-navy);
+  color: rgba(255,255,255,0.5);
+  font-size: var(--font-size-sm);
+  letter-spacing: var(--letter-spacing-wide);
+  margin-top: var(--space-16);
+}
+
+.ds-footer strong { color: white; }
+
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="ds-header">
+  <div class="ds-header-inner">
+    <div>
+      <img src="Logo%20Carrilho.svg" class="ds-logo-full" alt="Carrilho" />
+      <p>Design System — Sistema de Identidade Visual</p>
+      <span class="ds-version">v1.0 · Maio 2026</span>
+    </div>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav class="ds-nav">
+  <div class="ds-nav-inner">
+    <a href="#cores">Cores</a>
+    <a href="#tipografia">Tipografia</a>
+    <a href="#espacamento">Espaçamento</a>
+    <a href="#logos">Logos</a>
+    <a href="#botoes">Botões</a>
+    <a href="#cards">Cards</a>
+    <a href="#badges">Badges</a>
+    <a href="#formularios">Formulários</a>
+    <a href="#bordas">Bordas & Sombras</a>
+    <a href="#tokens">Tokens</a>
+  </div>
+</nav>
+
+<div class="ds-page">
+
+  <!-- ====================================================
+       CORES
+       ==================================================== -->
+  <section id="cores" class="ds-section">
+    <h2 class="ds-section-title">Cores</h2>
+    <p class="ds-section-subtitle">Color Tokens — Paleta completa da marca</p>
+
+    <h3 style="font-size:var(--font-size-md);font-weight:var(--font-weight-bold);color:var(--color-brand-navy);margin-bottom:var(--space-4);">Cores da Marca</h3>
+    <div class="color-grid" style="margin-bottom:var(--space-10)">
+      <div class="color-swatch">
+        <div class="color-swatch-preview" style="background:#04003d">
+          <span>#04003d</span>
+        </div>
+        <div class="color-swatch-info">
+          <span class="color-swatch-name">Navy</span>
+          <div class="color-swatch-token">--color-brand-navy</div>
+        </div>
+      </div>
+      <div class="color-swatch">
+        <div class="color-swatch-preview" style="background:#dc0019">
+          <span>#dc0019</span>
+        </div>
+        <div class="color-swatch-info">
+          <span class="color-swatch-name">Vermelho</span>
+          <div class="color-swatch-token">--color-brand-red</div>
+        </div>
+      </div>
+      <div class="color-swatch">
+        <div class="color-swatch-preview" style="background:#e5e5e5;border:1px solid #cccccc">
+          <span style="color:#444">#e5e5e5</span>
+        </div>
+        <div class="color-swatch-info">
+          <span class="color-swatch-name">Cinza</span>
+          <div class="color-swatch-token">--color-brand-gray</div>
+        </div>
+      </div>
+      <div class="color-swatch">
+        <div class="color-swatch-preview" style="background:#1c1c70">
+          <span>#1c1c70</span>
+        </div>
+        <div class="color-swatch-info">
+          <span class="color-swatch-name">Navy Médio</span>
+          <div class="color-swatch-token">--color-brand-navy-medium</div>
+        </div>
+      </div>
+      <div class="color-swatch">
+        <div class="color-swatch-preview" style="background:#d35467">
+          <span>#d35467</span>
+        </div>
+        <div class="color-swatch-info">
+          <span class="color-swatch-name">Vermelho Suave</span>
+          <div class="color-swatch-token">--color-brand-red-muted</div>
+        </div>
+      </div>
+      <div class="color-swatch">
+        <div class="color-swatch-preview" style="background:#f7f7f7;border:1px solid #e5e5e5">
+          <span style="color:#444">#f7f7f7</span>
+        </div>
+        <div class="color-swatch-info">
+          <span class="color-swatch-name">Branco Off</span>
+          <div class="color-swatch-token">--color-neutral-50</div>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="font-size:var(--font-size-md);font-weight:var(--font-weight-bold);color:var(--color-brand-navy);margin-bottom:var(--space-4);">Escala Navy</h3>
+    <div class="color-scale-row" style="margin-bottom:var(--space-6)">
+      <div class="color-scale-item" style="background:#eeeef7"><span style="color:#04003d">50</span></div>
+      <div class="color-scale-item" style="background:#d8d8ec"><span style="color:#04003d">100</span></div>
+      <div class="color-scale-item" style="background:#adadd8"><span style="color:#04003d">200</span></div>
+      <div class="color-scale-item" style="background:#8888c0"><span>300</span></div>
+      <div class="color-scale-item" style="background:#6262ae"><span>400</span></div>
+      <div class="color-scale-item" style="background:#44449a"><span>500</span></div>
+      <div class="color-scale-item" style="background:#2e2e84"><span>600</span></div>
+      <div class="color-scale-item" style="background:#1c1c70"><span>700</span></div>
+      <div class="color-scale-item" style="background:#101065"><span>800</span></div>
+      <div class="color-scale-item" style="background:#090950"><span>900</span></div>
+      <div class="color-scale-item" style="background:#04003d"><span>950</span></div>
+    </div>
+
+    <h3 style="font-size:var(--font-size-md);font-weight:var(--font-weight-bold);color:var(--color-brand-navy);margin-bottom:var(--space-4);">Escala Vermelho</h3>
+    <div class="color-scale-row" style="margin-bottom:var(--space-6)">
+      <div class="color-scale-item" style="background:#faeef0"><span style="color:#dc0019">50</span></div>
+      <div class="color-scale-item" style="background:#f5d8db"><span style="color:#dc0019">100</span></div>
+      <div class="color-scale-item" style="background:#ebb5bd"><span style="color:#dc0019">200</span></div>
+      <div class="color-scale-item" style="background:#d35467"><span>300</span></div>
+      <div class="color-scale-item" style="background:#ef485d"><span>400</span></div>
+      <div class="color-scale-item" style="background:#e82030"><span>500</span></div>
+      <div class="color-scale-item" style="background:#dc0019"><span>600</span></div>
+      <div class="color-scale-item" style="background:#ae0014"><span>700</span></div>
+      <div class="color-scale-item" style="background:#8a000e"><span>800</span></div>
+      <div class="color-scale-item" style="background:#600008"><span>900</span></div>
+    </div>
+
+    <h3 style="font-size:var(--font-size-md);font-weight:var(--font-weight-bold);color:var(--color-brand-navy);margin-bottom:var(--space-4);">Escala Neutra</h3>
+    <div class="color-scale-row" style="margin-bottom:var(--space-6)">
+      <div class="color-scale-item" style="background:#f7f7f7"><span style="color:#444">50</span></div>
+      <div class="color-scale-item" style="background:#f0f0f0"><span style="color:#444">100</span></div>
+      <div class="color-scale-item" style="background:#e5e5e5"><span style="color:#444">200</span></div>
+      <div class="color-scale-item" style="background:#cccccc"><span style="color:#444">300</span></div>
+      <div class="color-scale-item" style="background:#aaaaaa"><span>400</span></div>
+      <div class="color-scale-item" style="background:#888888"><span>500</span></div>
+      <div class="color-scale-item" style="background:#666666"><span>600</span></div>
+      <div class="color-scale-item" style="background:#444444"><span>700</span></div>
+      <div class="color-scale-item" style="background:#2d2d2d"><span>800</span></div>
+      <div class="color-scale-item" style="background:#1a1a1a"><span>900</span></div>
+      <div class="color-scale-item" style="background:#0a0a0a"><span>950</span></div>
+    </div>
+
+    <h3 style="font-size:var(--font-size-md);font-weight:var(--font-weight-bold);color:var(--color-brand-navy);margin-bottom:var(--space-4);">Cores Semânticas</h3>
+    <div class="color-grid">
+      <div class="color-swatch">
+        <div class="color-swatch-preview" style="background:#1a7a3a"><span>#1a7a3a</span></div>
+        <div class="color-swatch-info"><span class="color-swatch-name">Sucesso</span><div class="color-swatch-token">--color-success</div></div>
+      </div>
+      <div class="color-swatch">
+        <div class="color-swatch-preview" style="background:#b87400"><span>#b87400</span></div>
+        <div class="color-swatch-info"><span class="color-swatch-name">Aviso</span><div class="color-swatch-token">--color-warning</div></div>
+      </div>
+      <div class="color-swatch">
+        <div class="color-swatch-preview" style="background:#dc0019"><span>#dc0019</span></div>
+        <div class="color-swatch-info"><span class="color-swatch-name">Erro</span><div class="color-swatch-token">--color-error</div></div>
+      </div>
+      <div class="color-swatch">
+        <div class="color-swatch-preview" style="background:#1c1c70"><span>#1c1c70</span></div>
+        <div class="color-swatch-info"><span class="color-swatch-name">Informação</span><div class="color-swatch-token">--color-info</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================
+       TIPOGRAFIA
+       ==================================================== -->
+  <section id="tipografia" class="ds-section">
+    <h2 class="ds-section-title">Tipografia</h2>
+    <p class="ds-section-subtitle">Família Quatro — Escala tipográfica completa</p>
+
+    <!-- Display / Heading -->
+    <div class="type-specimen">
+      <div class="type-meta">
+        <span class="type-tag accent">H2</span>
+        <span class="type-tag">48px · Bold · −0.025em</span>
+      </div>
+      <div style="font-size:var(--font-size-4xl);font-weight:var(--font-weight-bold);color:var(--color-brand-navy);letter-spacing:var(--letter-spacing-tight);line-height:var(--line-height-snug)">Qualidade e excelência</div>
+    </div>
+
+    <div class="type-specimen">
+      <div class="type-meta">
+        <span class="type-tag accent">H3</span>
+        <span class="type-tag">36px · SemiBold · 0em</span>
+      </div>
+      <div style="font-size:var(--font-size-3xl);font-weight:var(--font-weight-semibold);color:var(--color-brand-navy);letter-spacing:var(--letter-spacing-normal);line-height:var(--line-height-snug)">Empreendimentos residenciais</div>
+    </div>
+
+    <div class="type-specimen">
+      <div class="type-meta">
+        <span class="type-tag accent">H4</span>
+        <span class="type-tag">30px · SemiBold</span>
+      </div>
+      <div style="font-size:var(--font-size-2xl);font-weight:var(--font-weight-semibold);color:var(--color-brand-navy)">Carrilho Home · Urban · Premium</div>
+    </div>
+
+    <div class="type-specimen">
+      <div class="type-meta">
+        <span class="type-tag">Body Large</span>
+        <span class="type-tag">18px · Regular · 1.75</span>
+      </div>
+      <p style="font-size:var(--font-size-md);font-weight:var(--font-weight-regular);color:var(--color-text-secondary);line-height:var(--line-height-relaxed);max-width:640px">A Construtora Carrilho é referência em qualidade e inovação no mercado imobiliário. Com décadas de experiência, entregamos empreendimentos que transformam vidas e constroem futuros.</p>
+    </div>
+
+    <div class="type-specimen">
+      <div class="type-meta">
+        <span class="type-tag">Body</span>
+        <span class="type-tag">16px · Regular · 1.5</span>
+      </div>
+      <p style="font-size:var(--font-size-base);color:var(--color-text-secondary);line-height:var(--line-height-normal);max-width:640px">Nossos empreendimentos são projetados para oferecer conforto, segurança e qualidade de vida. Cada detalhe é pensado para superar as expectativas dos nossos clientes.</p>
+    </div>
+
+    <div class="type-specimen">
+      <div class="type-meta">
+        <span class="type-tag">Caption / Label</span>
+        <span class="type-tag">12px · SemiBold · +0.05em</span>
+      </div>
+      <p style="font-size:var(--font-size-xs);font-weight:var(--font-weight-semibold);color:var(--color-text-tertiary);letter-spacing:var(--letter-spacing-widest);text-transform:uppercase">CONSTRUTORA CARRILHO · EST. 1980</p>
+    </div>
+
+    <div class="ds-divider"></div>
+
+    <h3 style="font-size:var(--font-size-lg);font-weight:var(--font-weight-bold);color:var(--color-brand-navy);margin-bottom:var(--space-6)">Pesos da Família Quatro</h3>
+    <div class="weight-grid">
+      <div class="weight-card"><span class="weight-sample" style="font-weight:200">Quatro ExtraLight</span><span class="weight-label">font-weight: 200</span></div>
+      <div class="weight-card"><span class="weight-sample" style="font-weight:300">Quatro Light</span><span class="weight-label">font-weight: 300</span></div>
+      <div class="weight-card"><span class="weight-sample" style="font-weight:350">Quatro Book</span><span class="weight-label">font-weight: 350</span></div>
+      <div class="weight-card"><span class="weight-sample" style="font-weight:400">Quatro Regular</span><span class="weight-label">font-weight: 400</span></div>
+      <div class="weight-card"><span class="weight-sample" style="font-weight:500">Quatro Medium</span><span class="weight-label">font-weight: 500</span></div>
+      <div class="weight-card"><span class="weight-sample" style="font-weight:600">Quatro SemiBold</span><span class="weight-label">font-weight: 600</span></div>
+      <div class="weight-card"><span class="weight-sample" style="font-weight:700">Quatro Bold</span><span class="weight-label">font-weight: 700</span></div>
+    </div>
+  </section>
+
+  <!-- ====================================================
+       ESPAÇAMENTO
+       ==================================================== -->
+  <section id="espacamento" class="ds-section">
+    <h2 class="ds-section-title">Espaçamento</h2>
+    <p class="ds-section-subtitle">Spacing Scale — Grade base 8px</p>
+
+    <div class="space-list">
+      <div class="space-item">
+        <span class="space-label">--space-1</span>
+        <div class="space-bar-wrap"><div class="space-bar" style="width:4px"></div></div>
+        <span class="space-value">4px</span>
+      </div>
+      <div class="space-item">
+        <span class="space-label">--space-2</span>
+        <div class="space-bar-wrap"><div class="space-bar" style="width:8px"></div></div>
+        <span class="space-value">8px</span>
+      </div>
+      <div class="space-item">
+        <span class="space-label">--space-3</span>
+        <div class="space-bar-wrap"><div class="space-bar" style="width:12px"></div></div>
+        <span class="space-value">12px</span>
+      </div>
+      <div class="space-item">
+        <span class="space-label">--space-4</span>
+        <div class="space-bar-wrap"><div class="space-bar" style="width:16px"></div></div>
+        <span class="space-value">16px</span>
+      </div>
+      <div class="space-item">
+        <span class="space-label">--space-6</span>
+        <div class="space-bar-wrap"><div class="space-bar" style="width:24px"></div></div>
+        <span class="space-value">24px</span>
+      </div>
+      <div class="space-item">
+        <span class="space-label">--space-8</span>
+        <div class="space-bar-wrap"><div class="space-bar" style="width:32px"></div></div>
+        <span class="space-value">32px</span>
+      </div>
+      <div class="space-item">
+        <span class="space-label">--space-10</span>
+        <div class="space-bar-wrap"><div class="space-bar" style="width:40px"></div></div>
+        <span class="space-value">40px</span>
+      </div>
+      <div class="space-item">
+        <span class="space-label">--space-12</span>
+        <div class="space-bar-wrap"><div class="space-bar" style="width:48px"></div></div>
+        <span class="space-value">48px</span>
+      </div>
+      <div class="space-item">
+        <span class="space-label">--space-16</span>
+        <div class="space-bar-wrap"><div class="space-bar" style="width:64px"></div></div>
+        <span class="space-value">64px</span>
+      </div>
+      <div class="space-item">
+        <span class="space-label">--space-20</span>
+        <div class="space-bar-wrap"><div class="space-bar" style="width:80px"></div></div>
+        <span class="space-value">80px</span>
+      </div>
+      <div class="space-item">
+        <span class="space-label">--space-24</span>
+        <div class="space-bar-wrap"><div class="space-bar" style="width:96px"></div></div>
+        <span class="space-value">96px</span>
+      </div>
+      <div class="space-item">
+        <span class="space-label">--space-32</span>
+        <div class="space-bar-wrap"><div class="space-bar" style="width:128px"></div></div>
+        <span class="space-value">128px</span>
+      </div>
+      <div class="space-item">
+        <span class="space-label">--space-40</span>
+        <div class="space-bar-wrap"><div class="space-bar" style="width:160px"></div></div>
+        <span class="space-value">160px</span>
+      </div>
+      <div class="space-item">
+        <span class="space-label">--space-64</span>
+        <div class="space-bar-wrap"><div class="space-bar" style="width:256px"></div></div>
+        <span class="space-value">256px</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================
+       LOGOS
+       ==================================================== -->
+  <section id="logos" class="ds-section">
+    <h2 class="ds-section-title">Logos</h2>
+    <p class="ds-section-subtitle">Variações do logotipo Carrilho</p>
+
+    <div class="logo-grid">
+      <!-- Logo oficial fundo branco -->
+      <div class="logo-card">
+        <div class="logo-preview" style="background:#ffffff">
+          <svg viewBox="0 0 524.73 131.33" xmlns="http://www.w3.org/2000/svg">
+            <path fill="#dc0019" d="M114.5,74.27c-.8-14.55-7.62-27.85-19.21-37.44-10.6-8.77-24.03-13.45-38.11-13.33l.03,23.46c.15,0,.29-.01.44-.01,8.45,0,16.45,2.78,22.7,7.95,6.49,5.38,10.31,12.72,10.75,20.67.44,7.95-2.55,15.66-8.42,21.72-6.11,6.3-14.55,10.05-23.76,10.56-.55.03-1.09.04-1.64.05l.02,23.46c.96,0,1.93-.03,2.9-.09,15.12-.83,29.09-7.1,39.31-17.66,10.47-10.8,15.79-24.77,15-39.32"/>
+            <path fill="#dc0019" d="M56.97,84.4c-17.77.02-32.59-12.46-33.47-28.62-.44-7.95,2.55-15.66,8.42-21.72,6.11-6.3,14.55-10.05,23.76-10.56.55-.03,1.09-.04,1.64-.05l-.03-23.46c-.96,0-1.93.04-2.9.09-15.12.83-29.09,7.1-39.32,17.66C4.6,28.55-.72,42.51.08,57.07c1.57,28.64,26.78,50.81,56.91,50.78.14,0,.28,0,.42,0l-.03-23.46c-.14,0-.27.01-.41.01"/>
+            <path fill="#04003d" d="M158.48,52.64c2.26-1.26,4.82-1.88,7.69-1.88,4.62,0,8.53,1.82,11.72,5.45l6.9-6.33c-2.22-2.7-4.96-4.76-8.22-6.18-3.26-1.41-6.9-2.12-10.91-2.12-3.57,0-6.89.59-9.97,1.76-3.08,1.17-5.77,2.85-8.07,5.02-2.32,2.22-4.11,4.79-5.35,7.73-1.25,2.94-1.87,6.12-1.87,9.56s.62,6.66,1.87,9.6c1.24,2.93,3.01,5.5,5.29,7.69,2.3,2.2,5,3.88,8.09,5.07,3.09,1.18,6.41,1.77,9.96,1.77,4.05,0,7.71-.72,10.96-2.15,3.25-1.43,5.99-3.5,8.23-6.21l-6.9-6.33c-3.17,3.67-7.07,5.51-11.72,5.51-2.87,0-5.44-.63-7.69-1.88-2.26-1.26-4.02-3.02-5.29-5.29-1.27-2.27-1.9-4.86-1.9-7.77s.63-5.47,1.9-7.73c1.27-2.26,3.03-4.01,5.29-5.27"/>
+            <path fill="#04003d" d="M210.64,42.39l-20.71,46.55h11.02l4.56-11.08h20.71l4.56,11.08h11.34l-20.84-46.55h-10.64ZM208.99,69.63l6.9-16.66,6.9,16.66h-13.81Z"/>
+            <path fill="#04003d" d="M289.46,68.23c1.65-2.39,2.47-5.36,2.47-8.93s-.81-6.5-2.42-9.04c-1.62-2.54-3.95-4.51-7.02-5.91-2.93-1.31-6.52-1.96-10.77-1.96h-21.15v46.55h10.77v-12.86h10.01l8.8,12.86h11.65l-10.07-14.5c3.32-1.31,5.89-3.38,7.73-6.21M278.55,65.24c-1.66,1.4-4.12,2.11-7.4,2.11h-9.82v-16.15h9.82c3.27,0,5.74.7,7.4,2.11,1.66,1.4,2.48,3.4,2.48,6s-.83,4.53-2.48,5.94"/>
+            <path fill="#04003d" d="M341.19,68.23c1.65-2.39,2.47-5.36,2.47-8.93s-.81-6.5-2.42-9.04c-1.62-2.54-3.95-4.51-7.02-5.91-2.93-1.31-6.52-1.96-10.77-1.96h-21.15v46.55h10.77v-12.86h10.01l8.8,12.86h11.65l-10.07-14.5c3.31-1.31,5.89-3.38,7.73-6.21M330.28,65.24c-1.66,1.4-4.12,2.11-7.4,2.11h-9.82v-16.15h9.82c3.27,0,5.74.7,7.4,2.11,1.66,1.4,2.48,3.4,2.48,6s-.83,4.53-2.48,5.94"/>
+            <rect fill="#04003d" x="354.03" y="42.39" width="10.77" height="46.55"/>
+            <polygon fill="#04003d" points="387.3 42.39 376.59 42.39 376.59 88.94 415.16 88.94 415.16 80.27 387.3 80.27 387.3 42.39"/>
+            <polygon fill="#04003d" points="455.06 60.82 433.91 60.82 433.91 42.39 423.14 42.39 423.14 88.94 433.91 88.94 433.91 69.94 455.06 69.94 455.06 88.94 465.83 88.94 465.83 42.39 455.06 42.39 455.06 60.82"/>
+            <path fill="#04003d" d="M522.85,56.13c-1.26-2.91-3.04-5.47-5.34-7.66-2.34-2.22-5.06-3.92-8.14-5.11-3.08-1.19-6.45-1.79-10.1-1.79s-6.91.6-10.04,1.79c-3.12,1.19-5.86,2.9-8.2,5.11-2.32,2.18-4.11,4.73-5.35,7.66-1.25,2.94-1.87,6.1-1.87,9.5s.62,6.62,1.87,9.55c1.25,2.92,3.03,5.48,5.35,7.68,2.3,2.22,5.02,3.92,8.15,5.11,3.14,1.19,6.52,1.79,10.15,1.79s6.93-.6,10.02-1.79c3.09-1.19,5.81-2.9,8.15-5.11,2.28-2.15,4.05-4.71,5.32-7.66,1.27-2.96,1.9-6.14,1.9-9.56s-.63-6.59-1.88-9.5M511.95,73.35c-1.26,2.27-2.99,4.04-5.21,5.32-2.22,1.28-4.71,1.92-7.47,1.92s-5.28-.63-7.49-1.9c-2.21-1.27-3.94-3.04-5.19-5.3-1.26-2.27-1.88-4.85-1.88-7.74s.63-5.4,1.88-7.66c1.26-2.26,2.99-4.03,5.21-5.3,2.22-1.28,4.71-1.92,7.47-1.92s5.28.63,7.49,1.9c2.21,1.27,3.94,3.03,5.19,5.29,1.26,2.26,1.88,4.82,1.88,7.7s-.63,5.44-1.88,7.71"/>
+          </svg>
+        </div>
+        <div class="logo-info">
+          <p>Logo Oficial</p>
+          <span>Fundo branco · Navy + Vermelho</span>
+        </div>
+      </div>
+
+      <!-- Logo fundo navy -->
+      <div class="logo-card">
+        <div class="logo-preview" style="background:#04003d">
+          <svg viewBox="0 0 524.73 131.33" xmlns="http://www.w3.org/2000/svg">
+            <path fill="#dc0019" d="M114.5,74.27c-.8-14.55-7.62-27.85-19.21-37.44-10.6-8.77-24.03-13.45-38.11-13.33l.02,23.46c.15,0,.29-.01.44-.01,8.45,0,16.45,2.78,22.7,7.95,6.49,5.38,10.31,12.72,10.75,20.66.44,7.95-2.55,15.66-8.42,21.72-6.11,6.3-14.55,10.05-23.76,10.56-.55.03-1.09.04-1.64.05l.02,23.46c.96,0,1.93-.03,2.9-.09,15.12-.83,29.09-7.1,39.31-17.66,10.47-10.8,15.79-24.77,15-39.32"/>
+            <path fill="#dc0019" d="M56.97,84.4c-17.77.02-32.59-12.46-33.47-28.62-.44-7.95,2.55-15.66,8.42-21.72,6.11-6.3,14.55-10.05,23.76-10.56.55-.03,1.09-.04,1.64-.05l-.02-23.46c-.96,0-1.93.04-2.9.09-15.12.83-29.09,7.1-39.32,17.66C4.6,28.55-.72,42.52.08,57.07c1.57,28.64,26.78,50.82,56.91,50.78.14,0,.28,0,.42,0l-.03-23.46c-.14,0-.27.01-.41.01"/>
+            <path fill="white" d="M158.48,52.64c2.26-1.26,4.82-1.88,7.69-1.88,4.62,0,8.53,1.82,11.72,5.45l6.9-6.33c-2.22-2.7-4.96-4.76-8.22-6.17-3.26-1.42-6.9-2.12-10.91-2.12-3.57,0-6.89.59-9.98,1.76-3.08,1.17-5.77,2.85-8.08,5.02-2.32,2.22-4.11,4.79-5.35,7.73-1.25,2.94-1.87,6.12-1.87,9.56s.62,6.66,1.87,9.6c1.24,2.93,3.01,5.5,5.29,7.69,2.3,2.2,5,3.88,8.09,5.07,3.09,1.18,6.41,1.77,9.96,1.77,4.05,0,7.71-.72,10.96-2.15,3.25-1.43,5.99-3.5,8.23-6.21l-6.9-6.33c-3.17,3.67-7.07,5.51-11.72,5.51-2.87,0-5.44-.63-7.69-1.89-2.26-1.26-4.02-3.02-5.29-5.29-1.27-2.27-1.9-4.86-1.9-7.77s.63-5.47,1.9-7.73c1.27-2.26,3.03-4.02,5.29-5.27"/>
+            <path fill="white" d="M210.64,42.39l-20.71,46.55h11.02l4.56-11.08h20.71l4.56,11.08h11.34l-20.84-46.55h-10.64ZM208.99,69.63l6.9-16.66,6.9,16.66h-13.81Z"/>
+            <path fill="white" d="M289.46,68.23c1.65-2.39,2.47-5.36,2.47-8.93s-.81-6.5-2.42-9.04c-1.62-2.54-3.95-4.51-7.02-5.91-2.93-1.31-6.52-1.96-10.77-1.96h-21.15v46.55h10.77v-12.86h10.01l8.8,12.86h11.65l-10.07-14.5c3.32-1.31,5.89-3.38,7.73-6.21M278.55,65.24c-1.66,1.4-4.12,2.11-7.4,2.11h-9.82v-16.15h9.82c3.27,0,5.74.7,7.4,2.11,1.66,1.4,2.48,3.4,2.48,6s-.83,4.53-2.48,5.94"/>
+            <path fill="white" d="M341.19,68.23c1.65-2.39,2.47-5.36,2.47-8.93s-.81-6.5-2.42-9.04c-1.62-2.54-3.95-4.51-7.02-5.91-2.93-1.31-6.52-1.96-10.77-1.96h-21.15v46.55h10.77v-12.86h10.01l8.8,12.86h11.65l-10.07-14.5c3.31-1.31,5.89-3.38,7.73-6.21M330.28,65.24c-1.66,1.4-4.12,2.11-7.4,2.11h-9.82v-16.15h9.82c3.27,0,5.74.7,7.4,2.11,1.66,1.4,2.48,3.4,2.48,6s-.83,4.53-2.48,5.94"/>
+            <rect fill="white" x="354.03" y="42.39" width="10.77" height="46.55"/>
+            <polygon fill="white" points="387.3 42.39 376.59 42.39 376.59 88.94 415.16 88.94 415.16 80.27 387.3 80.27 387.3 42.39"/>
+            <polygon fill="white" points="455.06 60.82 433.91 60.82 433.91 42.39 423.14 42.39 423.14 88.94 433.91 88.94 433.91 69.94 455.06 69.94 455.06 88.94 465.83 88.94 465.83 42.39 455.06 42.39 455.06 60.82"/>
+            <path fill="white" d="M522.85,56.13c-1.26-2.91-3.04-5.47-5.34-7.66-2.34-2.22-5.06-3.92-8.14-5.11-3.08-1.19-6.45-1.79-10.1-1.79s-6.91.6-10.04,1.79c-3.12,1.19-5.86,2.9-8.2,5.11-2.32,2.18-4.11,4.73-5.35,7.66-1.25,2.94-1.87,6.1-1.87,9.5s.62,6.62,1.87,9.55c1.25,2.92,3.03,5.48,5.35,7.68,2.3,2.22,5.02,3.92,8.15,5.11,3.14,1.19,6.52,1.79,10.15,1.79s6.93-.6,10.02-1.79c3.09-1.19,5.81-2.9,8.15-5.11,2.28-2.15,4.05-4.71,5.32-7.66,1.27-2.96,1.9-6.14,1.9-9.56s-.63-6.59-1.88-9.5M511.95,73.35c-1.26,2.27-2.99,4.04-5.21,5.32-2.22,1.28-4.71,1.92-7.47,1.92s-5.28-.63-7.49-1.9c-2.21-1.27-3.94-3.04-5.19-5.3-1.26-2.27-1.88-4.85-1.88-7.74s.63-5.4,1.88-7.66c1.26-2.26,2.99-4.03,5.21-5.3,2.22-1.28,4.71-1.92,7.47-1.92s5.28.63,7.49,1.9c2.21,1.27,3.94,3.03,5.19,5.29,1.26,2.26,1.88,4.82,1.88,7.7s-.63,5.44-1.88,7.71"/>
+          </svg>
+        </div>
+        <div class="logo-info">
+          <p>Logo Invertida</p>
+          <span>Fundo navy · Vermelho + Branco</span>
+        </div>
+      </div>
+
+      <!-- Símbolo azul -->
+      <div class="logo-card">
+        <div class="logo-preview" style="background:#f8f8f8">
+          <svg viewBox="0 0 419.2 479.84" style="width:70px" xmlns="http://www.w3.org/2000/svg">
+            <path fill="#04003d" d="M418.91,271.3c-2.92-53.18-27.86-101.78-70.21-136.83-38.72-32.05-87.83-49.14-139.28-48.73l.09,85.73c.53,0,1.07-.05,1.6-.05,30.89-.03,60.1,10.15,82.94,29.06,23.73,19.65,37.68,46.46,39.28,75.52,1.6,29.06-9.33,57.24-30.77,79.37-22.32,23.03-53.16,36.74-86.83,38.59-2.01.11-4,.15-5.99.17l.09,85.72c3.52-.03,7.05-.12,10.6-.32,55.27-3.04,106.29-25.95,143.67-64.52,38.26-39.48,57.72-90.51,54.8-143.7"/>
+            <path fill="#04003d" d="M208.17,308.42c-64.93.07-119.08-45.54-122.32-104.58-1.6-29.05,9.33-57.24,30.77-79.36,22.32-23.03,53.16-36.74,86.83-38.59,2-.11,3.99-.15,5.98-.17l-.09-85.73c-3.52.03-7.05.14-10.59.33-55.27,3.04-106.3,25.95-143.67,64.52C16.83,104.33-2.64,155.36.29,208.55c5.75,104.66,97.85,185.69,207.96,185.57.5,0,1.02-.02,1.52-.02l-.1-85.72c-.5,0-1,.04-1.5.04"/>
+          </svg>
+        </div>
+        <div class="logo-info">
+          <p>Símbolo Sólido</p>
+          <span>Navy · Fundo claro</span>
+        </div>
+      </div>
+
+      <!-- Símbolo aramado -->
+      <div class="logo-card">
+        <div class="logo-preview" style="background:#ffffff">
+          <svg viewBox="0 0 428.26 489.81" style="width:70px" xmlns="http://www.w3.org/2000/svg">
+            <path fill="none" stroke="#dc0019" stroke-width="2.7" stroke-miterlimit="10" d="M426.62,276.74c-2.97-53.99-28.28-103.33-71.27-138.91-39.31-32.54-89.16-49.88-141.39-49.46l.09,87.03c.54,0,1.09-.05,1.63-.05,31.35-.03,61.01,10.3,84.2,29.5,24.09,19.94,38.25,47.17,39.87,76.66,1.62,29.5-9.47,58.11-31.24,80.57-22.66,23.39-53.96,37.3-88.14,39.17-2.04.11-4.06.15-6.07.17l.09,87.02c3.57-.03,7.16-.12,10.76-.32,56.11-3.08,107.9-26.35,145.85-65.5,38.84-40.08,58.59-91.89,55.63-145.88Z"/>
+            <path fill="none" stroke="#dc0019" stroke-width="2.7" stroke-miterlimit="10" d="M212.68,314.46c-65.91.07-120.88-46.23-124.17-106.16-1.62-29.49,9.47-58.1,31.24-80.57,22.66-23.38,53.96-37.3,88.14-39.17,2.03-.11,4.06-.15,6.08-.17l-.09-87.03c-3.58.03-7.16.14-10.75.33-56.11,3.08-107.91,26.34-145.85,65.5C18.43,107.27-1.32,159.08,1.64,213.07c5.84,106.25,99.33,188.51,211.11,188.38.51,0,1.03-.02,1.54-.02l-.09-87.02c-.51,0-1.02.04-1.53.04Z"/>
+          </svg>
+        </div>
+        <div class="logo-info">
+          <p>Símbolo Aramado</p>
+          <span>Stroke vermelho · Fundo branco</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================
+       BOTÕES
+       ==================================================== -->
+  <section id="botoes" class="ds-section">
+    <h2 class="ds-section-title">Botões</h2>
+    <p class="ds-section-subtitle">Button System — Variações e tamanhos</p>
+
+    <h3 style="font-size:var(--font-size-sm);font-weight:var(--font-weight-bold);color:var(--color-text-tertiary);letter-spacing:var(--letter-spacing-widest);text-transform:uppercase;margin-bottom:var(--space-4)">Variações</h3>
+    <div class="component-row">
+      <button class="btn btn-primary btn-md">Primary</button>
+      <button class="btn btn-accent btn-md">Accent</button>
+      <button class="btn btn-outline btn-md">Outline Navy</button>
+      <button class="btn btn-outline-accent btn-md">Outline Red</button>
+      <button class="btn btn-ghost btn-md">Ghost</button>
+    </div>
+
+    <h3 style="font-size:var(--font-size-sm);font-weight:var(--font-weight-bold);color:var(--color-text-tertiary);letter-spacing:var(--letter-spacing-widest);text-transform:uppercase;margin-bottom:var(--space-4);margin-top:var(--space-6)">Tamanhos</h3>
+    <div class="component-row">
+      <button class="btn btn-primary btn-sm">Pequeno</button>
+      <button class="btn btn-primary btn-md">Médio</button>
+      <button class="btn btn-primary btn-lg">Grande</button>
+      <button class="btn btn-primary btn-xl">Extra Grande</button>
+    </div>
+
+    <h3 style="font-size:var(--font-size-sm);font-weight:var(--font-weight-bold);color:var(--color-text-tertiary);letter-spacing:var(--letter-spacing-widest);text-transform:uppercase;margin-bottom:var(--space-4);margin-top:var(--space-6)">Fundo escuro</h3>
+    <div class="component-row" style="background:var(--color-brand-navy);padding:var(--space-6);border-radius:var(--radius-xl)">
+      <button class="btn btn-md" style="background:white;color:var(--color-brand-navy);border-color:white">Primário Inv.</button>
+      <button class="btn btn-accent btn-md">Accent</button>
+      <button class="btn btn-md" style="background:transparent;color:white;border:2px solid white">Outline Branco</button>
+      <button class="btn btn-md" style="background:transparent;color:rgba(255,255,255,0.6);border-color:transparent">Ghost Inv.</button>
+    </div>
+  </section>
+
+  <!-- ====================================================
+       CARDS
+       ==================================================== -->
+  <section id="cards" class="ds-section">
+    <h2 class="ds-section-title">Cards</h2>
+    <p class="ds-section-subtitle">Card Components — Empreendimentos e conteúdo</p>
+
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-image">
+          <svg viewBox="0 0 419.2 479.84" style="width:50px;opacity:0.3" xmlns="http://www.w3.org/2000/svg">
+            <path fill="white" d="M418.91,271.3c-2.92-53.18-27.86-101.78-70.21-136.83-38.72-32.05-87.83-49.14-139.28-48.73l.09,85.73c.53,0,1.07-.05,1.6-.05,30.89-.03,60.1,10.15,82.94,29.06,23.73,19.65,37.68,46.46,39.28,75.52,1.6,29.06-9.33,57.24-30.77,79.37-22.32,23.03-53.16,36.74-86.83,38.59-2.01.11-4,.15-5.99.17l.09,85.72c3.52-.03,7.05-.12,10.6-.32,55.27-3.04,106.29-25.95,143.67-64.52,38.26-39.48,57.72-90.51,54.8-143.7"/>
+            <path fill="white" d="M208.17,308.42c-64.93.07-119.08-45.54-122.32-104.58-1.6-29.05,9.33-57.24,30.77-79.36,22.32-23.03,53.16-36.74,86.83-38.59,2-.11,3.99-.15,5.98-.17l-.09-85.73c-3.52.03-7.05.14-10.59.33-55.27,3.04-106.3,25.95-143.67,64.52C16.83,104.33-2.64,155.36.29,208.55c5.75,104.66,97.85,185.69,207.96,185.57.5,0,1.02-.02,1.52-.02l-.1-85.72c-.5,0-1,.04-1.5.04"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <p class="card-label">Carrilho Home</p>
+          <h3 class="card-title">Residencial Jardim das Flores</h3>
+          <p class="card-text">Apartamentos modernos com infraestrutura completa. Lazer, conforto e qualidade de vida para sua família.</p>
+          <button class="btn btn-primary btn-sm">Saiba mais</button>
+        </div>
+        <div class="card-footer">
+          <span style="font-size:var(--font-size-xs);color:var(--color-text-tertiary)">A partir de</span>
+          <span style="font-size:var(--font-size-md);font-weight:var(--font-weight-bold);color:var(--color-brand-navy)">R$ 350.000</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-image accent-bg">
+          <svg viewBox="0 0 419.2 479.84" style="width:50px;opacity:0.3" xmlns="http://www.w3.org/2000/svg">
+            <path fill="white" d="M418.91,271.3c-2.92-53.18-27.86-101.78-70.21-136.83-38.72-32.05-87.83-49.14-139.28-48.73l.09,85.73c.53,0,1.07-.05,1.6-.05,30.89-.03,60.1,10.15,82.94,29.06,23.73,19.65,37.68,46.46,39.28,75.52,1.6,29.06-9.33,57.24-30.77,79.37-22.32,23.03-53.16,36.74-86.83,38.59-2.01.11-4,.15-5.99.17l.09,85.72c3.52-.03,7.05-.12,10.6-.32,55.27-3.04,106.29-25.95,143.67-64.52,38.26-39.48,57.72-90.51,54.8-143.7"/>
+            <path fill="white" d="M208.17,308.42c-64.93.07-119.08-45.54-122.32-104.58-1.6-29.05,9.33-57.24,30.77-79.36,22.32-23.03,53.16-36.74,86.83-38.59,2-.11,3.99-.15,5.98-.17l-.09-85.73c-3.52.03-7.05.14-10.59.33-55.27,3.04-106.3,25.95-143.67,64.52C16.83,104.33-2.64,155.36.29,208.55c5.75,104.66,97.85,185.69,207.96,185.57.5,0,1.02-.02,1.52-.02l-.1-85.72c-.5,0-1,.04-1.5.04"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <p class="card-label">Carrilho Premium</p>
+          <h3 class="card-title">Grand Premium Alto da Vila</h3>
+          <p class="card-text">O mais alto padrão em acabamento e localização privilegiada. Uma experiência única de moradia de luxo.</p>
+          <button class="btn btn-accent btn-sm">Saiba mais</button>
+        </div>
+        <div class="card-footer">
+          <span style="font-size:var(--font-size-xs);color:var(--color-text-tertiary)">A partir de</span>
+          <span style="font-size:var(--font-size-md);font-weight:var(--font-weight-bold);color:var(--color-brand-red)">R$ 980.000</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-image neutral-bg">
+          <svg viewBox="0 0 419.2 479.84" style="width:50px;opacity:0.3" xmlns="http://www.w3.org/2000/svg">
+            <path fill="white" d="M418.91,271.3c-2.92-53.18-27.86-101.78-70.21-136.83-38.72-32.05-87.83-49.14-139.28-48.73l.09,85.73c.53,0,1.07-.05,1.6-.05,30.89-.03,60.1,10.15,82.94,29.06,23.73,19.65,37.68,46.46,39.28,75.52,1.6,29.06-9.33,57.24-30.77,79.37-22.32,23.03-53.16,36.74-86.83,38.59-2.01.11-4,.15-5.99.17l.09,85.72c3.52-.03,7.05-.12,10.6-.32,55.27-3.04,106.29-25.95,143.67-64.52,38.26-39.48,57.72-90.51,54.8-143.7"/>
+            <path fill="white" d="M208.17,308.42c-64.93.07-119.08-45.54-122.32-104.58-1.6-29.05,9.33-57.24,30.77-79.36,22.32-23.03,53.16-36.74,86.83-38.59,2-.11,3.99-.15,5.98-.17l-.09-85.73c-3.52.03-7.05.14-10.59.33-55.27,3.04-106.3,25.95-143.67,64.52C16.83,104.33-2.64,155.36.29,208.55c5.75,104.66,97.85,185.69,207.96,185.57.5,0,1.02-.02,1.52-.02l-.1-85.72c-.5,0-1,.04-1.5.04"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <p class="card-label">Carrilho Urban</p>
+          <h3 class="card-title">Urban Connect Centro</h3>
+          <p class="card-text">Compactos inteligentes no coração da cidade. Design contemporâneo para o estilo de vida urbano moderno.</p>
+          <button class="btn btn-outline btn-sm">Saiba mais</button>
+        </div>
+        <div class="card-footer">
+          <span style="font-size:var(--font-size-xs);color:var(--color-text-tertiary)">A partir de</span>
+          <span style="font-size:var(--font-size-md);font-weight:var(--font-weight-bold);color:var(--color-brand-navy)">R$ 220.000</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================
+       BADGES
+       ==================================================== -->
+  <section id="badges" class="ds-section">
+    <h2 class="ds-section-title">Badges</h2>
+    <p class="ds-section-subtitle">Badge & Tag System</p>
+
+    <div class="component-row">
+      <span class="badge badge-primary">Navy</span>
+      <span class="badge badge-accent">Destaque</span>
+      <span class="badge badge-solid-navy">Sólido Navy</span>
+      <span class="badge badge-solid-red">Sólido Red</span>
+      <span class="badge badge-success">Disponível</span>
+      <span class="badge badge-warning">Em breve</span>
+      <span class="badge badge-neutral">Neutro</span>
+      <span class="badge badge-accent">Lançamento</span>
+      <span class="badge badge-primary">Premium</span>
+    </div>
+  </section>
+
+  <!-- ====================================================
+       FORMULÁRIOS
+       ==================================================== -->
+  <section id="formularios" class="ds-section">
+    <h2 class="ds-section-title">Formulários</h2>
+    <p class="ds-section-subtitle">Form Components — Estados e variações</p>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:var(--space-8)">
+      <div>
+        <div class="form-group">
+          <label class="form-label">Nome completo</label>
+          <input type="text" class="form-input" placeholder="Seu nome completo">
+          <p class="form-hint">Como aparece no seu documento de identidade.</p>
+        </div>
+        <div class="form-group">
+          <label class="form-label">E-mail</label>
+          <input type="email" class="form-input" value="contato@exemplo.com.br">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Empreendimento de interesse</label>
+          <select class="form-input" style="appearance:auto">
+            <option>Carrilho Home</option>
+            <option>Carrilho Urban</option>
+            <option>Carrilho Premium</option>
+          </select>
+        </div>
+      </div>
+      <div>
+        <div class="form-group">
+          <label class="form-label">Campo com erro</label>
+          <input type="text" class="form-input error" value="Dado inválido">
+          <p class="form-error">Este campo é obrigatório e deve ser preenchido corretamente.</p>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Campo desabilitado</label>
+          <input type="text" class="form-input" value="Não editável" disabled style="opacity:0.5;cursor:not-allowed">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Mensagem</label>
+          <textarea class="form-input" rows="4" placeholder="Digite sua mensagem..." style="resize:vertical"></textarea>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================
+       BORDAS & SOMBRAS
+       ==================================================== -->
+  <section id="bordas" class="ds-section">
+    <h2 class="ds-section-title">Bordas & Sombras</h2>
+    <p class="ds-section-subtitle">Border Radius & Shadow Tokens</p>
+
+    <h3 style="font-size:var(--font-size-sm);font-weight:var(--font-weight-bold);color:var(--color-text-tertiary);letter-spacing:var(--letter-spacing-widest);text-transform:uppercase;margin-bottom:var(--space-6)">Border Radius</h3>
+    <div class="radius-grid" style="margin-bottom:var(--space-10)">
+      <div class="radius-item">
+        <div class="radius-box" style="border-radius:0"></div>
+        <span class="shadow-label">--radius-none<br>0px</span>
+      </div>
+      <div class="radius-item">
+        <div class="radius-box" style="border-radius:2px"></div>
+        <span class="shadow-label">--radius-sm<br>2px</span>
+      </div>
+      <div class="radius-item">
+        <div class="radius-box" style="border-radius:4px"></div>
+        <span class="shadow-label">--radius-base<br>4px</span>
+      </div>
+      <div class="radius-item">
+        <div class="radius-box" style="border-radius:8px"></div>
+        <span class="shadow-label">--radius-lg<br>8px</span>
+      </div>
+      <div class="radius-item">
+        <div class="radius-box" style="border-radius:12px"></div>
+        <span class="shadow-label">--radius-xl<br>12px</span>
+      </div>
+      <div class="radius-item">
+        <div class="radius-box" style="border-radius:16px"></div>
+        <span class="shadow-label">--radius-2xl<br>16px</span>
+      </div>
+      <div class="radius-item">
+        <div class="radius-box" style="border-radius:24px"></div>
+        <span class="shadow-label">--radius-3xl<br>24px</span>
+      </div>
+      <div class="radius-item">
+        <div class="radius-box" style="border-radius:9999px"></div>
+        <span class="shadow-label">--radius-full<br>9999px</span>
+      </div>
+    </div>
+
+    <h3 style="font-size:var(--font-size-sm);font-weight:var(--font-weight-bold);color:var(--color-text-tertiary);letter-spacing:var(--letter-spacing-widest);text-transform:uppercase;margin-bottom:var(--space-6)">Shadows</h3>
+    <div class="shadow-grid">
+      <div class="shadow-item" style="box-shadow:0 1px 2px rgba(4,0,61,0.06)">
+        <div style="width:64px;height:64px;background:white;border-radius:8px;box-shadow:0 1px 2px rgba(4,0,61,0.06)"></div>
+        <span class="shadow-label">--shadow-xs</span>
+      </div>
+      <div class="shadow-item" style="box-shadow:var(--shadow-sm)">
+        <div style="width:64px;height:64px;background:white;border-radius:8px;box-shadow:0 2px 4px rgba(4,0,61,0.08)"></div>
+        <span class="shadow-label">--shadow-sm</span>
+      </div>
+      <div class="shadow-item" style="box-shadow:var(--shadow-md)">
+        <div style="width:64px;height:64px;background:white;border-radius:8px;box-shadow:0 4px 12px rgba(4,0,61,0.10)"></div>
+        <span class="shadow-label">--shadow-md</span>
+      </div>
+      <div class="shadow-item" style="box-shadow:var(--shadow-lg)">
+        <div style="width:64px;height:64px;background:white;border-radius:8px;box-shadow:0 8px 24px rgba(4,0,61,0.12)"></div>
+        <span class="shadow-label">--shadow-lg</span>
+      </div>
+      <div class="shadow-item" style="box-shadow:var(--shadow-xl)">
+        <div style="width:64px;height:64px;background:white;border-radius:8px;box-shadow:0 16px 40px rgba(4,0,61,0.16)"></div>
+        <span class="shadow-label">--shadow-xl</span>
+      </div>
+      <div class="shadow-item" style="box-shadow:var(--shadow-2xl)">
+        <div style="width:64px;height:64px;background:white;border-radius:8px;box-shadow:0 24px 64px rgba(4,0,61,0.22)"></div>
+        <span class="shadow-label">--shadow-2xl</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================
+       TOKEN REFERENCE TABLE
+       ==================================================== -->
+  <section id="tokens" class="ds-section">
+    <h2 class="ds-section-title">Referência de Tokens</h2>
+    <p class="ds-section-subtitle">Todos os tokens disponíveis como CSS Custom Properties</p>
+
+    <h3 style="font-size:var(--font-size-md);font-weight:var(--font-weight-bold);color:var(--color-brand-navy);margin-bottom:var(--space-4)">Cores da Marca</h3>
+    <table class="token-table" style="margin-bottom:var(--space-8)">
+      <thead>
+        <tr><th>Token</th><th>Valor</th><th>Prévia</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="token-name">--color-brand-navy</td><td class="token-value">#04003d</td><td><span class="token-preview-dot" style="background:#04003d"></span></td></tr>
+        <tr><td class="token-name">--color-brand-red</td><td class="token-value">#dc0019</td><td><span class="token-preview-dot" style="background:#dc0019"></span></td></tr>
+        <tr><td class="token-name">--color-brand-white</td><td class="token-value">#ffffff</td><td><span class="token-preview-dot" style="background:#ffffff;border:1px solid #e0e0e0"></span></td></tr>
+      </tbody>
+    </table>
+
+    <h3 style="font-size:var(--font-size-md);font-weight:var(--font-weight-bold);color:var(--color-brand-navy);margin-bottom:var(--space-4)">Tokens Semânticos de Texto</h3>
+    <table class="token-table" style="margin-bottom:var(--space-8)">
+      <thead>
+        <tr><th>Token</th><th>Valor</th><th>Prévia</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="token-name">--color-text-primary</td><td class="token-value">#04003d</td><td><span class="token-preview-dot" style="background:#04003d"></span></td></tr>
+        <tr><td class="token-name">--color-text-secondary</td><td class="token-value">#444444</td><td><span class="token-preview-dot" style="background:#444444"></span></td></tr>
+        <tr><td class="token-name">--color-text-tertiary</td><td class="token-value">#888888</td><td><span class="token-preview-dot" style="background:#888888"></span></td></tr>
+        <tr><td class="token-name">--color-text-disabled</td><td class="token-value">#cccccc</td><td><span class="token-preview-dot" style="background:#cccccc"></span></td></tr>
+        <tr><td class="token-name">--color-text-inverse</td><td class="token-value">#ffffff</td><td><span class="token-preview-dot" style="background:#ffffff;border:1px solid #e0e0e0"></span></td></tr>
+        <tr><td class="token-name">--color-text-accent</td><td class="token-value">#dc0019</td><td><span class="token-preview-dot" style="background:#dc0019"></span></td></tr>
+      </tbody>
+    </table>
+
+    <h3 style="font-size:var(--font-size-md);font-weight:var(--font-weight-bold);color:var(--color-brand-navy);margin-bottom:var(--space-4)">Tokens de Tipografia</h3>
+    <table class="token-table" style="margin-bottom:var(--space-8)">
+      <thead>
+        <tr><th>Token</th><th>Valor</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="token-name">--font-family-primary</td><td class="token-value">'Quatro', 'Georgia', serif</td></tr>
+        <tr><td class="token-name">--font-size-xs</td><td class="token-value">0.75rem (12px)</td></tr>
+        <tr><td class="token-name">--font-size-sm</td><td class="token-value">0.875rem (14px)</td></tr>
+        <tr><td class="token-name">--font-size-base</td><td class="token-value">1rem (16px)</td></tr>
+        <tr><td class="token-name">--font-size-md</td><td class="token-value">1.125rem (18px)</td></tr>
+        <tr><td class="token-name">--font-size-xl</td><td class="token-value">1.5rem (24px)</td></tr>
+        <tr><td class="token-name">--font-size-4xl</td><td class="token-value">3rem (48px)</td></tr>
+        <tr><td class="token-name">--font-size-7xl</td><td class="token-value">6rem (96px)</td></tr>
+        <tr><td class="token-name">--font-weight-regular</td><td class="token-value">400</td></tr>
+        <tr><td class="token-name">--font-weight-semibold</td><td class="token-value">600</td></tr>
+        <tr><td class="token-name">--font-weight-bold</td><td class="token-value">700</td></tr>
+        <tr><td class="token-name">--line-height-tight</td><td class="token-value">1.1</td></tr>
+        <tr><td class="token-name">--line-height-normal</td><td class="token-value">1.5</td></tr>
+        <tr><td class="token-name">--line-height-relaxed</td><td class="token-value">1.75</td></tr>
+      </tbody>
+    </table>
+
+    <h3 style="font-size:var(--font-size-md);font-weight:var(--font-weight-bold);color:var(--color-brand-navy);margin-bottom:var(--space-4)">Tokens de Espaçamento</h3>
+    <table class="token-table">
+      <thead>
+        <tr><th>Token</th><th>Valor px</th><th>Valor rem</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="token-name">--space-1</td><td class="token-value">4px</td><td class="token-value">0.25rem</td></tr>
+        <tr><td class="token-name">--space-2</td><td class="token-value">8px</td><td class="token-value">0.5rem</td></tr>
+        <tr><td class="token-name">--space-3</td><td class="token-value">12px</td><td class="token-value">0.75rem</td></tr>
+        <tr><td class="token-name">--space-4</td><td class="token-value">16px</td><td class="token-value">1rem</td></tr>
+        <tr><td class="token-name">--space-6</td><td class="token-value">24px</td><td class="token-value">1.5rem</td></tr>
+        <tr><td class="token-name">--space-8</td><td class="token-value">32px</td><td class="token-value">2rem</td></tr>
+        <tr><td class="token-name">--space-10</td><td class="token-value">40px</td><td class="token-value">2.5rem</td></tr>
+        <tr><td class="token-name">--space-12</td><td class="token-value">48px</td><td class="token-value">3rem</td></tr>
+        <tr><td class="token-name">--space-16</td><td class="token-value">64px</td><td class="token-value">4rem</td></tr>
+        <tr><td class="token-name">--space-20</td><td class="token-value">80px</td><td class="token-value">5rem</td></tr>
+        <tr><td class="token-name">--space-24</td><td class="token-value">96px</td><td class="token-value">6rem</td></tr>
+        <tr><td class="token-name">--space-32</td><td class="token-value">128px</td><td class="token-value">8rem</td></tr>
+        <tr><td class="token-name">--space-40</td><td class="token-value">160px</td><td class="token-value">10rem</td></tr>
+        <tr><td class="token-name">--space-64</td><td class="token-value">256px</td><td class="token-value">16rem</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+</div><!-- /ds-page -->
+
+<footer class="ds-footer">
+  <strong>Construtora Carrilho</strong> · Design System v1.0 · Maio 2026<br>
+  Construído com base na identidade visual oficial da marca.
+</footer>
+
+</body>
+</html>
